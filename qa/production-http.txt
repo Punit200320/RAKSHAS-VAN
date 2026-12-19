@@ -1,0 +1,10 @@
+/ 200
+/audio.js 200
+/animation.js 200
+/campaign.js 200
+/ai.js 200
+/game.js 200
+/assets.js 200
+/art.js 200
+/ui.js 200
+/PLAY_CHAMPIONSHIP.html 200

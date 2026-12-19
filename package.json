@@ -1,0 +1,1 @@
+{"name":"rakshas-van-championship","version":"2.0.0","private":true,"scripts":{"build":"node build.cjs","dev":"node serve.cjs","preview":"node serve.cjs dist","test":"node tests.cjs"}}
