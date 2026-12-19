@@ -202,9 +202,9 @@ for(const [speed,base,col] of [[.10,42,'#d3e9df12'],[.25,105,'#102c2540'],[.50,1
 for(let i=0;i<22;i++){const x=((i*91-c)%740+740)%740-50;const y=319+(i*11%29);g.globalAlpha=.50;r(x,y,12+i%4*4,1,z===0?'#c1c58e':'#b59882');g.globalAlpha=1;}
 if(z===2){g.strokeStyle='#c0e6ff49';for(let i=0;i<30;i++){let x=((i*83+t*95)%700)-30,y=(i*53+t*125)%360;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+20);g.stroke()}}
 for(let i=0;i<24;i++){const xx=((i*117.137+t*(i%3+4)-c*.28)%680+680)%680-20,yy=75+(i*57%224)+Math.sin(t+i)*8;g.globalAlpha=.36+(Math.sin(t*2+i)+1)*.25;ellipse(xx,yy,3,3,themes[z]+'35');r(xx,yy,1.4,1.4,themes[z])}g.globalAlpha=1;let fog=g.createLinearGradient(0,155,0,225);fog.addColorStop(0,'#d7ffe000');fog.addColorStop(.6,'#c9f4d215');fog.addColorStop(1,'#d7ffe000');r(0,155,640,70,fog)}
-function actor(x,y,enemy,menu=false){const a=enemy?e:p;if(!a)return;let key=menu?'vir':a.anim.frame;let im=ART[key]||ART[enemy?'enemy'+a.id:'vir'];if(!im)return;
+function actor(x,y,enemy,menu=false){const a=enemy?e:p;if(!a)return;let key=menu?'vir':a.anim.frame;let im=ART[key]||ART[enemy?'enemy'+(a.id===6?5:a.id):'vir']||ART[enemy?'enemy5':'vir'];if(!im)return;
 const framed=key.startsWith('new')||key.startsWith('d'+(enemy?a.id:'' )+'_')||key.startsWith('virExtra');
-let h=menu?205:enemy?[108,130,135,128,151,166][a.id]:key.startsWith('attack')?106:96;if(framed)h*=1.10;if(enemy&&a.id===2&&a.phase>=2)h*=1.15;if(enemy&&!a.major)h*=.78;const w=h*im.width/im.height,dir=enemy?-a.face:a.face;
+let h=menu?205:enemy?[108,130,135,128,151,166,166][a.id]||166:key.startsWith('attack')?106:96;if(framed)h*=1.10;if(enemy&&a.id===2&&a.phase>=2)h*=1.15;if(enemy&&!a.major)h*=.78;const w=h*im.width/im.height,dir=enemy?-a.face:a.face;
 ellipse(x,y,Math.max(16,w*.27),5,'#090c1099');
 if(!enemy&&a.dodge>0||enemy&&a.mode==='attack'&&['dash','teleport'].includes(a.intent)){g.globalAlpha=.18;for(let k=3;k>0;k--){g.save();g.translate(x-a.face*k*13,y);g.scale(dir,1);g.drawImage(im,-w/2,-h,w,h);g.restore()}g.globalAlpha=1}
 g.save();g.translate(x,y);g.scale(dir,1);if(enemy&&a.flash>0)g.globalAlpha=.70;if(!enemy&&p.inv>0&&p.h>0&&Math.floor(t*20)%2===0)g.globalAlpha=.65;g.drawImage(im,-w/2,-h,w,h);g.restore();
